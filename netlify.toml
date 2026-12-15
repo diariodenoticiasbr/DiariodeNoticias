@@ -1,0 +1,14 @@
+# Diário de Notícias — Conteúdo (site estático)
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/dados/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/materias/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

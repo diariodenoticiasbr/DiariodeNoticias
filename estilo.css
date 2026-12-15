@@ -1,0 +1,38 @@
+/* Diário de Notícias — conteúdo editorial */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --tinta:#15181d; --tinta-2:#4a525e; --tinta-3:#7b8491;
+  --azul:#1456c4; --azul-escuro:#0b1f3a; --azul-claro:#eaf1fd;
+  --linha:#e3e7ec; --papel:#ffffff; --papel-2:#f7f8fa;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:var(--azul);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- página de matéria (arquivo) ---------- */
+.pagina-materia{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+.pagina-materia .chapeu{display:inline-block;margin:0 0 .9rem;padding:.3rem .7rem;
+  background:var(--azul);color:#fff;border-radius:999px;
+  font-size:.7rem;font-weight:800;letter-spacing:.09em}
+.pagina-materia h1{font-family:var(--serif);font-weight:700;font-size:2.1rem;
+  line-height:1.17;letter-spacing:-.015em;margin:0 0 .85rem}
+.pagina-materia .linha-fina{font-family:var(--serif);font-size:1.12rem;line-height:1.55;
+  color:var(--tinta-2);margin:0 0 1.3rem}
+.pagina-materia .credito{font-size:.82rem;color:var(--tinta-3);margin:0 0 1.6rem;
+  padding-bottom:1.3rem;border-bottom:3px solid var(--azul-escuro)}
+.pagina-materia .credito strong{color:var(--tinta);font-weight:700}
+.corpo p{font-family:var(--serif);font-size:1.09rem;line-height:1.72;margin:0 0 1.25rem}
+.pagina-materia .fonte{margin:2rem 0 0;padding-top:1rem;border-top:1px solid var(--linha);
+  font-size:.82rem;color:var(--tinta-3)}
+.voltar{max-width:46rem;margin:0 auto;padding:0 1.25rem 3rem;font-size:.85rem;font-weight:600}
+
+@media (max-width:640px){
+  .pagina-materia h1{font-size:1.65rem}
+  .pagina-materia{padding:1.75rem 1.1rem 3rem}
+}

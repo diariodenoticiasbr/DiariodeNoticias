@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário de Notícias — Conteúdo</title>
+<meta name="claude:search" content="Site de conteúdo editorial do jornal Diário de Notícias, com matérias próprias organizadas em abas por editoria: Saúde, Tecnologia, Meio Ambiente, Carros, Negócios, Turismo, Pets, Gastronomia e Famosos. O visitante navega pelas editorias, lê as matérias assinadas pelo jornal e consulta o arquivo completo por data. Parece um portal de notícias de serviço, com manchete em destaque, listas por seção e páginas de leitura.">
+<meta name="description" content="Matérias próprias do Diário de Notícias por editoria: saúde, tecnologia, meio ambiente, carros, negócios, turismo, pets, gastronomia e famosos.">
+<link rel="stylesheet" href="estilo.css">
+<style>
+  body.portal{background:var(--papel-2)}
+  .env{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+  .oculto{display:none!important}
+  h1,h2,h3{font-family:var(--serif);letter-spacing:-.015em;margin:0}
+  .selo{display:inline-block;padding:.26rem .65rem;background:var(--azul);color:#fff;
+    border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.09em;line-height:1.4}
+  .selo.v{background:var(--azul-escuro)}
+  .carregando{padding:4rem 0;text-align:center;color:var(--tinta-3);font-size:.9rem}
+  h2 a,h3 a{color:inherit}
+  h2 a:hover,h3 a:hover{color:var(--azul);text-decoration:none}
+</style>
+</head>
+<body class="portal">
+
+<style>
+  .masthead{background:var(--azul-escuro);color:#fff}
+  .masthead .env{display:flex;align-items:center;gap:.9rem;padding-top:1.1rem;padding-bottom:1.1rem}
+  .marca{display:flex;align-items:center;gap:.75rem;cursor:pointer;background:none;border:0;padding:0;color:inherit;text-align:left}
+  .disco{width:46px;height:46px;border-radius:50%;flex:none;display:block}
+  .marca b{display:block;font-family:var(--serif);font-size:1.22rem;font-weight:700;letter-spacing:-.01em}
+  .marca .sub{display:block;font-size:.66rem;letter-spacing:.16em;color:#9fb6d8;font-weight:600;margin-top:.1rem}
+  .hoje{margin-left:auto;text-align:right;font-size:.74rem;color:#9fb6d8;line-height:1.5}
+  .hoje strong{display:block;color:#fff;font-size:.8rem;font-weight:600}
+  @media (max-width:640px){.hoje{display:none}}
+</style>
+<header class="masthead">
+  <div class="env">
+    <button class="marca" onclick="location.hash='inicio'">
+      <img class="disco" src="marca/dn.png" alt="Diário de Notícias">
+      <span><b>Diário de Notícias</b><span class="sub">CONTEÚDO EDITORIAL</span></span>
+    </button>
+    <div class="hoje"><strong id="hoje-data">—</strong><span id="hoje-total">—</span></div>
+  </div>
+</header>
+
+<style>
+  .abas{background:#fff;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:20}
+  .abas .env{display:flex;gap:.1rem;overflow-x:auto;scrollbar-width:none;padding-top:0;padding-bottom:0}
+  .abas .env::-webkit-scrollbar{display:none}
+  .abas a{flex:none;padding:.85rem .62rem;font-size:.71rem;font-weight:700;letter-spacing:.07em;
+    color:var(--tinta-2);border-bottom:3px solid transparent;white-space:nowrap}
+  .abas a:hover{color:var(--azul);text-decoration:none}
+  .abas a.on{color:var(--azul);border-bottom-color:var(--azul)}
+</style>
+<nav class="abas"><div class="env" id="abas"></div></nav>
+
+<main class="env" id="painel"><p class="carregando">Carregando as matérias…</p></main>
+
+<style>
+  .capa{display:grid;grid-template-columns:1.35fr 1fr;gap:2.2rem;padding:2.2rem 0 1.8rem;
+    border-bottom:1px solid var(--linha)}
+  .capa .principal h2{font-size:2.15rem;line-height:1.15;margin:.75rem 0 .7rem}
+  .capa .principal p{font-family:var(--serif);font-size:1.08rem;line-height:1.6;color:var(--tinta-2);margin:0}
+  .lado{display:flex;flex-direction:column;gap:1.3rem}
+  .lado article{padding-bottom:1.3rem;border-bottom:1px solid var(--linha)}
+  .lado article:last-child{border-bottom:0;padding-bottom:0}
+  .lado h3{font-size:1.09rem;line-height:1.3;margin:.5rem 0 .35rem}
+  .lado p{font-size:.88rem;color:var(--tinta-2);margin:0;line-height:1.55}
+  .bloco{padding:2rem 0;border-bottom:1px solid var(--linha)}
+  .bloco:last-child{border-bottom:0}
+  .cab{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1.3rem}
+  .cab h2{font-size:1.15rem;letter-spacing:.02em}
+  .cab a{margin-left:auto;font-size:.76rem;font-weight:700;letter-spacing:.05em}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.5rem}
+  .cartao{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:1.15rem;
+    display:flex;flex-direction:column;gap:.5rem}
+  .cartao h3{font-size:1.02rem;line-height:1.32}
+  .cartao p{font-size:.85rem;color:var(--tinta-2);margin:0;line-height:1.55}
+  .cartao .pe{margin-top:auto;padding-top:.4rem;font-size:.7rem;color:var(--tinta-3);
+    letter-spacing:.06em;font-weight:600}
+  .lista article{padding:1.1rem 0;border-bottom:1px solid var(--linha);display:grid;
+    grid-template-columns:7.5rem 1fr;gap:1.2rem;align-items:start}
+  .lista article:last-child{border-bottom:0}
+  .lista .quando{font-size:.72rem;color:var(--tinta-3);font-weight:600;letter-spacing:.05em;padding-top:.2rem}
+  .lista h3{font-size:1.12rem;line-height:1.32;margin:0 0 .3rem}
+  .lista p{font-size:.88rem;color:var(--tinta-2);margin:0;line-height:1.55}
+  .titulo-secao{padding:2.1rem 0 .3rem}
+  .titulo-secao h2{font-size:1.75rem}
+  .titulo-secao p{color:var(--tinta-2);font-size:.92rem;margin:.5rem 0 0}
+  .leitura{background:#fff;border:1px solid var(--linha);border-radius:12px;margin:2rem 0 3rem}
+  .leitura .pagina-materia{padding:2.5rem 2.5rem 3rem}
+  .leitura .voltar{padding:0 2.5rem 2rem}
+  @media (max-width:860px){
+    .capa{grid-template-columns:1fr;gap:1.6rem}
+    .capa .principal h2{font-size:1.7rem}
+    .lista article{grid-template-columns:1fr;gap:.35rem}
+    .leitura .pagina-materia{padding:1.6rem 1.25rem 2.25rem}
+    .leitura .voltar{padding:0 1.25rem 1.5rem}
+  }
+</style>
+
+<style>
+  .rodape{background:var(--azul-escuro);color:#9fb6d8;margin-top:2rem;padding:2.2rem 0;font-size:.8rem}
+  .rodape .env{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+  .rodape strong{color:#fff;font-family:var(--serif);font-size:1rem;font-weight:700}
+  .rodape .dir{margin-left:auto}
+</style>
+<footer class="rodape"><div class="env">
+  <strong>Diário de Notícias</strong>
+  <span>Conteúdo editorial próprio &middot; São Paulo</span>
+  <span class="dir" id="rodape-total"></span>
+</div></footer>
+
+<script>
+const EDITORIAS=[["saude","SAÚDE"],["educacao","EDUCAÇÃO"],["seu-bolso","SEU BOLSO"],
+["negocios","NEGÓCIOS"],["publicidade-legal","PUBLICIDADE LEGAL"],["tecnologia","TECNOLOGIA"],
+["esporte","ESPORTE"],["meio-ambiente","MEIO AMBIENTE"],["carros","CARROS"],["turismo","TURISMO"],
+["gastronomia","GASTRONOMIA"],["pets","PETS"],["famosos","FAMOSOS"]];
+const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+let ACERVO=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dataBR=iso=>{const[a,m,d]=iso.split('-');return `${+d} de ${MESES[+m-1]} de ${a}`};
+const dataCurta=iso=>{const[a,m,d]=iso.split('-');return `${d}/${m}/${a}`};
+const painel=()=>document.getElementById('painel');
+
+function abas(){
+  const h=location.hash.replace('#','')||'inicio';
+  document.getElementById('abas').innerHTML=
+    `<a href="#inicio" class="${h==='inicio'?'on':''}">ÚLTIMAS</a>`+
+    EDITORIAS.map(([c,n])=>`<a href="#ed-${c}" class="${h==='ed-'+c?'on':''}">${n}</a>`).join('')+
+    `<a href="#arquivo" class="${h==='arquivo'?'on':''}">ARQUIVO</a>`;
+}
+const cartao=m=>`<article class="cartao"><span class="selo">${esc(m.editoria)}</span>
+  <h3><a href="#m-${m.slug}">${esc(m.titulo)}</a></h3><p>${esc(m.resumo)}</p>
+  <span class="pe">${dataCurta(m.data)}</span></article>`;
+const linha=m=>`<article><span class="quando">${dataCurta(m.data)}</span><div>
+  <h3><a href="#m-${m.slug}">${esc(m.titulo)}</a></h3><p>${esc(m.resumo)}</p></div></article>`;
+
+function verInicio(){
+  const [d,...r]=ACERVO, lado=r.slice(0,3);
+  let h=`<section class="capa"><div class="principal"><span class="selo">${esc(d.editoria)}</span>
+    <h2><a href="#m-${d.slug}">${esc(d.titulo)}</a></h2><p>${esc(d.resumo)}</p></div>
+    <div class="lado">${lado.map(m=>`<article><span class="selo v">${esc(m.editoria)}</span>
+    <h3><a href="#m-${m.slug}">${esc(m.titulo)}</a></h3><p>${esc(m.resumo)}</p></article>`).join('')}</div></section>`;
+  for(const [c,n] of EDITORIAS){
+    const itens=ACERVO.filter(m=>m.chave===c).slice(0,3);
+    if(!itens.length) continue;
+    h+=`<section class="bloco"><div class="cab"><span class="selo">${n}</span>
+      <a href="#ed-${c}">ver tudo &rarr;</a></div>
+      <div class="grade">${itens.map(cartao).join('')}</div></section>`;
+  }
+  painel().innerHTML=h;
+}
+function verEditoria(c){
+  const n=(EDITORIAS.find(e=>e[0]===c)||[,''])[1], itens=ACERVO.filter(m=>m.chave===c);
+  painel().innerHTML=`<section class="titulo-secao"><span class="selo">${esc(n)}</span>
+    <h2 style="margin-top:.7rem">${esc(n.charAt(0)+n.slice(1).toLowerCase())}</h2>
+    <p>${itens.length} matéria${itens.length===1?'':'s'} no arquivo</p></section>
+    <section class="bloco lista">${itens.map(linha).join('')||'<p class="carregando">Sem matérias nesta editoria.</p>'}</section>`;
+}
+function verArquivo(){
+  const dias=[...new Set(ACERVO.map(m=>m.data))];
+  painel().innerHTML=`<section class="titulo-secao"><span class="selo v">ARQUIVO</span>
+    <h2 style="margin-top:.7rem">Arquivo completo</h2>
+    <p>${ACERVO.length} matérias próprias publicadas em ${dias.length} dia${dias.length===1?'':'s'}</p></section>`
+    +dias.map(d=>`<section class="bloco"><div class="cab"><h2>${dataBR(d)}</h2></div>
+      <div class="lista">${ACERVO.filter(m=>m.data===d).map(linha).join('')}</div></section>`).join('');
+}
+async function verMateria(slug){
+  const m=ACERVO.find(x=>x.slug===slug);
+  if(!m) return verInicio();
+  painel().innerHTML='<p class="carregando">Abrindo a matéria…</p>';
+  try{
+    const r=await fetch(m.arquivo); if(!r.ok) throw 0;
+    const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+    const art=doc.getElementById('conteudo');
+    if(!art) throw 0;
+    painel().innerHTML=`<div class="leitura"><div class="pagina-materia">${art.innerHTML}</div>
+      <p class="voltar"><a href="#ed-${m.chave}">&larr; voltar para ${esc(m.editoria)}</a></p></div>`;
+  }catch(e){
+    painel().innerHTML=`<div class="leitura"><div class="pagina-materia">
+      <p class="chapeu">${esc(m.editoria)}</p><h1>${esc(m.titulo)}</h1>
+      <p class="linha-fina">${esc(m.resumo)}</p>
+      <p class="fonte">Não foi possível carregar o texto completo. <a href="${m.arquivo}">Abrir a página da matéria</a>.</p>
+      </div><p class="voltar"><a href="#inicio">&larr; voltar</a></p></div>`;
+  }
+  window.scrollTo(0,0);
+}
+function rotear(){
+  abas();
+  const h=location.hash.replace('#','')||'inicio';
+  if(h.startsWith('m-')) return verMateria(h.slice(2));
+  if(h.startsWith('ed-')) return verEditoria(h.slice(3));
+  if(h==='arquivo') return verArquivo();
+  verInicio();
+}
+addEventListener('hashchange',rotear);
+fetch('dados/materias.json').then(r=>r.json()).then(d=>{
+  ACERVO=d;
+  const hoje=ACERVO[0]?ACERVO[0].data:null;
+  document.getElementById('hoje-data').textContent=hoje?dataBR(hoje):'';
+  const n=ACERVO.length;
+  document.getElementById('hoje-total').textContent=`${n} matérias no arquivo`;
+  document.getElementById('rodape-total').textContent=`${n} matérias · atualizado em ${hoje?dataCurta(hoje):''}`;
+  rotear();
+}).catch(()=>{painel().innerHTML='<p class="carregando">Não foi possível carregar o arquivo de matérias.</p>';});
+</script>
+</body>
+</html>
