@@ -36,3 +36,75 @@ a:hover{text-decoration:underline}
   .pagina-materia h1{font-size:1.65rem}
   .pagina-materia{padding:1.75rem 1.1rem 3rem}
 }
+
+/* ---------- portal (home, editorias, arquivo) ---------- */
+body.portal{background:var(--papel-2)}
+.env{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.015em;margin:0}
+h2 a,h3 a{color:inherit}
+h2 a:hover,h3 a:hover{color:var(--azul);text-decoration:none}
+.selo{display:inline-block;padding:.26rem .65rem;background:var(--azul);color:#fff;
+  border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.09em;line-height:1.4}
+.selo.v{background:var(--azul-escuro)}
+.carregando{padding:4rem 0;text-align:center;color:var(--tinta-3);font-size:.9rem}
+
+.masthead{background:var(--azul-escuro);color:#fff}
+.masthead .env{display:flex;align-items:center;gap:.9rem;padding-top:1.1rem;padding-bottom:1.1rem}
+.marca{display:flex;align-items:center;gap:.75rem;color:inherit;text-decoration:none}
+.marca:hover{text-decoration:none}
+.disco{width:46px;height:46px;border-radius:50%;flex:none;display:block}
+.marca b{display:block;font-family:var(--serif);font-size:1.22rem;font-weight:700;letter-spacing:-.01em}
+.marca .sub{display:block;font-size:.66rem;letter-spacing:.16em;color:#9fb6d8;font-weight:600;margin-top:.1rem}
+.hoje{margin-left:auto;text-align:right;font-size:.74rem;color:#9fb6d8;line-height:1.5}
+.hoje strong{display:block;color:#fff;font-size:.8rem;font-weight:600}
+@media (max-width:640px){.hoje{display:none}}
+
+.abas{background:#fff;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:20}
+.abas .env{display:flex;gap:.1rem;overflow-x:auto;scrollbar-width:none;padding-top:0;padding-bottom:0}
+.abas .env::-webkit-scrollbar{display:none}
+.abas a{flex:none;padding:.85rem .62rem;font-size:.71rem;font-weight:700;letter-spacing:.07em;
+  color:var(--tinta-2);border-bottom:3px solid transparent;white-space:nowrap}
+.abas a:hover{color:var(--azul);text-decoration:none}
+.abas a.on{color:var(--azul);border-bottom-color:var(--azul)}
+
+.capa{display:grid;grid-template-columns:1.35fr 1fr;gap:2.2rem;padding:2.2rem 0 1.8rem;
+  border-bottom:1px solid var(--linha)}
+.capa .principal h2{font-size:2.15rem;line-height:1.15;margin:.75rem 0 .7rem}
+.capa .principal p{font-family:var(--serif);font-size:1.08rem;line-height:1.6;color:var(--tinta-2);margin:0}
+.lado{display:flex;flex-direction:column;gap:1.3rem}
+.lado article{padding-bottom:1.3rem;border-bottom:1px solid var(--linha)}
+.lado article:last-child{border-bottom:0;padding-bottom:0}
+.lado h3{font-size:1.09rem;line-height:1.3;margin:.5rem 0 .35rem}
+.lado p{font-size:.88rem;color:var(--tinta-2);margin:0;line-height:1.55}
+.bloco{padding:2rem 0;border-bottom:1px solid var(--linha)}
+.bloco:last-child{border-bottom:0}
+.cab{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1.3rem}
+.cab h2{font-size:1.15rem;letter-spacing:.02em}
+.cab a{margin-left:auto;font-size:.76rem;font-weight:700;letter-spacing:.05em}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.5rem}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:1.15rem;
+  display:flex;flex-direction:column;gap:.5rem}
+.cartao h3{font-size:1.02rem;line-height:1.32}
+.cartao p{font-size:.85rem;color:var(--tinta-2);margin:0;line-height:1.55}
+.cartao .pe{margin-top:auto;padding-top:.4rem;font-size:.7rem;color:var(--tinta-3);
+  letter-spacing:.06em;font-weight:600}
+.lista article{padding:1.1rem 0;border-bottom:1px solid var(--linha);display:grid;
+  grid-template-columns:7.5rem 1fr;gap:1.2rem;align-items:start}
+.lista article:last-child{border-bottom:0}
+.lista .quando{font-size:.72rem;color:var(--tinta-3);font-weight:600;letter-spacing:.05em;padding-top:.2rem}
+.lista h3{font-size:1.12rem;line-height:1.32;margin:0 0 .3rem}
+.lista p{font-size:.88rem;color:var(--tinta-2);margin:0;line-height:1.55}
+.titulo-secao{padding:2.1rem 0 .3rem}
+.titulo-secao h2{font-size:1.75rem}
+.titulo-secao p{color:var(--tinta-2);font-size:.92rem;margin:.5rem 0 0}
+
+.rodape{background:var(--azul-escuro);color:#9fb6d8;margin-top:2rem;padding:2.2rem 0;font-size:.8rem}
+.rodape .env{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.rodape strong{color:#fff;font-family:var(--serif);font-size:1rem;font-weight:700}
+.rodape .dir{margin-left:auto}
+
+@media (max-width:860px){
+  .capa{grid-template-columns:1fr;gap:1.6rem}
+  .capa .principal h2{font-size:1.7rem}
+  .lista article{grid-template-columns:1fr;gap:.35rem}
+}
